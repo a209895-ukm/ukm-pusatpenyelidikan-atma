@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tinta Melayu — Pusat Penyelidikan Manuskrip Alam Melayu, ATMA UKM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* =====================================================================
+   TINTA MELAYU — 2nd edition · v2  "Arkib Hidup"
+   A living-archive look: midnight ink, cream leaves, vermilion rubric.
+   Floating nav · type-led hero · bento · index-with-preview · full-bleed map.
+   Classes prefixed `x-`.
+   ===================================================================== */
+:root{
+  --ink:#0a0a0c; --ink-2:#131317; --ink-3:#1d1d23; --edge:#2a2a32;
+  --cream:#f1ebdd; --cream-2:#e6decb; --mute:#8c8a84; --mute-d:#5e5c57;
+  --red:#ff5a36; --gold:#e8c26a; --leaf:#cfe3b4;
+  --display:"Instrument Serif",Georgia,serif;
+  --sans:"Manrope",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --jawi:"Amiri","Traditional Arabic",serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--ink);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--red);color:var(--ink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.x-w{max-width:1360px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.x-skip{position:absolute;left:-999px}.x-skip:focus{left:10px;top:10px;background:var(--red);color:var(--ink);padding:8px 14px;z-index:999}
+
+/* ---------- Floating nav ---------- */
+.x-nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;border-radius:999px;background:rgba(19,19,23,.72);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--edge);box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:calc(100vw - 24px)}
+.x-logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font:400 24px/1 var(--display);padding-right:14px;margin-right:6px;border-right:1px solid var(--edge)}
+.x-logo i{font:700 28px/1 var(--jawi);color:var(--red);font-style:normal;transform:translateY(-3px)}
+.x-links{display:flex;gap:2px}
+.x-links>li{position:relative}
+.x-links a{display:block;padding:9px 13px;border-radius:999px;font-size:14px;font-weight:600;color:#cfcbc2;white-space:nowrap;transition:.2s}
+.x-links a:hover,.x-links a.on{background:var(--ink-3);color:var(--cream)}
+.x-drop{position:absolute;top:calc(100% + 12px);left:0;min-width:230px;background:var(--ink-2);border:1px solid var(--edge);border-radius:18px;padding:8px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s var(--ease)}
+.x-links>li:hover .x-drop,.x-links>li:focus-within .x-drop{opacity:1;visibility:visible;transform:none}
+.x-drop a{border-radius:12px;font-weight:500}
+.x-k{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:var(--red);color:var(--ink);font-weight:700;font-size:14px;transition:.25s var(--ease)}
+.x-k:hover{background:var(--cream);transform:scale(1.03)}
+.x-k kbd{white-space:nowrap;font:500 11px var(--mono);background:rgba(0,0,0,.15);padding:2px 6px;border-radius:5px}
+.x-burger{display:none;width:42px;height:42px;border-radius:50%;background:var(--ink-3)}
+.x-burger span{display:block;width:16px;height:2px;background:var(--cream);margin:4px auto}
+
+/* ---------- Hero ---------- */
+.x-hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 0;overflow:hidden;isolation:isolate}
+.x-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 50% at 78% 28%,rgba(255,90,54,.22),transparent 70%),radial-gradient(50% 50% at 12% 80%,rgba(232,194,106,.12),transparent 70%)}
+.x-gridlines{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--edge) 1px,transparent 1px),linear-gradient(90deg,var(--edge) 1px,transparent 1px);background-size:96px 96px;opacity:.35;mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent)}
+.x-eyebrow{display:flex;gap:18px;align-items:center;color:var(--mute);margin-bottom:26px;flex-wrap:wrap}
+.x-eyebrow b{color:var(--red);font-weight:500}
+.x-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blip 1.8s infinite}
+@keyframes blip{50%{opacity:.25}}
+.x-title{font:400 clamp(86px,19vw,300px)/.8 var(--display);letter-spacing:-.045em;position:relative;margin-left:-.04em}
+.x-title span{display:block}
+.x-title .l2{font-style:italic;padding-left:.5em;color:var(--cream-2)}
+.x-title .jw{position:absolute;right:2%;top:2%;font:700 .55em/1 var(--jawi);color:var(--red);letter-spacing:0;transform:rotate(-6deg);opacity:.95;text-shadow:0 0 80px rgba(255,90,54,.45)}
+.x-hero-low{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end;padding:44px 0 40px}
+.x-hero-low p{font-size:clamp(17px,1.5vw,21px);color:#cfcbc2;max-width:36em}
+.x-hero-low p b{color:var(--cream);font-weight:600}
+
+/* command-style search */
+.x-cmd{display:flex;align-items:center;gap:14px;width:100%;padding:18px 22px;background:var(--ink-2);border:1px solid var(--edge);border-radius:16px;text-align:left;color:var(--mute);transition:.25s var(--ease)}
+.x-cmd:hover{border-color:var(--red);background:var(--ink-3)}
+.x-cmd svg{width:20px;height:20px;stroke:var(--red);flex:none}
+.x-cmd span{flex:1;font-size:16px}
+.x-cmd kbd{font:500 11px var(--mono);border:1px solid var(--edge);padding:3px 8px;border-radius:6px}
+.x-hero-low .x-hint{margin-top:12px;color:var(--mute-d);font-size:12px;max-width:none}
+
+/* floating manuscript leaves */
+.x-leaf{position:absolute;z-index:-1;width:clamp(140px,15vw,230px);aspect-ratio:3/4;border-radius:6px 14px 6px 14px;background:linear-gradient(135deg,#f3ecda,#dccfae);box-shadow:0 30px 60px rgba(0,0,0,.55);overflow:hidden;transition:transform .3s linear;will-change:transform}
+.x-leaf::before{content:"";position:absolute;inset:10% 9% 14%;background:repeating-linear-gradient(180deg,rgba(40,24,10,.78) 0 2px,transparent 2px 9px);opacity:.7;mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.x-leaf::after{content:"";position:absolute;top:8%;right:10%;width:26%;aspect-ratio:1;border-radius:50%;border:3px solid var(--red);box-shadow:inset 0 0 0 5px rgba(255,90,54,.2)}
+.x-leaf.a{right:8%;top:16%;transform:rotate(7deg)}
+.x-leaf.b{right:22%;top:30%;width:clamp(120px,12vw,190px);transform:rotate(-9deg);background:linear-gradient(135deg,#1c1c22,#101014);border:1px solid var(--edge)}
+.x-leaf.b::before{background:repeating-linear-gradient(180deg,rgba(232,194,106,.8) 0 2px,transparent 2px 9px)}
+.x-leaf.b::after{border-color:var(--gold);box-shadow:none}
+.x-leaf.c{right:1%;top:48%;width:clamp(100px,10vw,160px);transform:rotate(14deg);background:linear-gradient(135deg,var(--red),#b9331a)}
+.x-leaf.c::before{background:repeating-linear-gradient(180deg,rgba(10,10,12,.6) 0 2px,transparent 2px 9px)}
+.x-leaf.c::after{border-color:var(--ink);box-shadow:none}
+
+/* ticker */
+.x-tick{border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);overflow:hidden;white-space:nowrap;background:var(--ink-2);padding:16px 0}
+.x-tick div{display:inline-flex;gap:48px;animation:run 38s linear infinite;padding-right:48px}
+.x-tick span{display:inline-flex;align-items:center;gap:48px;color:var(--cream-2)}
+.x-tick span::after{content:"✦";color:var(--red)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ---------- Section frame ---------- */
+.x-sec{padding:120px 0;position:relative}
+.x-lab{display:flex;gap:14px;align-items:center;color:var(--mute);margin-bottom:26px}
+.x-lab b{color:var(--red);font-weight:500}
+.x-lab::after{content:"";height:1px;flex:1;background:var(--edge)}
+.x-h2{font:400 clamp(44px,7vw,112px)/.92 var(--display);letter-spacing:-.035em}
+.x-h2 em{color:var(--red)}
+.x-cream{background:var(--cream);color:var(--ink)}
+.x-cream .x-lab{color:var(--mute-d)}.x-cream .x-lab::after{background:#cfc6b0}
+
+/* ---------- Bento ---------- */
+.x-bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:16px;margin-top:56px}
+.x-t{border-radius:26px;padding:30px;position:relative;overflow:hidden;background:#fff;color:var(--ink);transition:transform .5s var(--ease)}
+.x-t:hover{transform:translateY(-4px)}
+.x-t h3{font:400 clamp(26px,2.6vw,40px)/1.05 var(--display);letter-spacing:-.02em}
+.x-t p{font-size:15.5px;color:#4a4842;margin-top:10px}
+.x-t .mono{color:var(--mute-d);display:block;margin-bottom:14px}
+.t-about{grid-column:span 7;grid-row:span 2;background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:space-between;min-height:420px}
+.t-about p{color:#cfcbc2;font:400 clamp(22px,2.3vw,32px)/1.3 var(--display);margin:0}
+.t-about .mono{color:var(--red)}
+.t-num{grid-column:span 5;background:var(--red);color:var(--ink)}
+.t-num .big{font:400 clamp(90px,10vw,150px)/.85 var(--display);letter-spacing:-.05em}
+.t-num p{color:rgba(10,10,12,.75)}
+.t-small{grid-column:span 5;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:transparent;padding:0}
+.t-small>div{background:#fff;border-radius:26px;padding:26px}
+.t-small .n{font:400 58px/1 var(--display);letter-spacing:-.03em}
+.t-small small{color:#5e5c57;font-size:13.5px;display:block;margin-top:6px;line-height:1.35}
+.t-vis{grid-column:span 4;background:var(--cream-2)}
+.t-mis{grid-column:span 4;background:var(--gold)}
+.t-obj{grid-column:span 4;background:var(--leaf)}
+.t-vis .mono,.t-mis .mono,.t-obj .mono{color:rgba(10,10,12,.55)}
+.t-vis p,.t-mis p,.t-obj p{color:var(--ink);font-size:16px}
+.t-ketua{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:#fff;padding:22px 30px}
+.t-ketua .who{display:flex;gap:18px;align-items:center}
+.x-av{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-weight:800}
+.x-ghost{font-size:13px;color:var(--mute-d);margin-top:14px}
+
+/* ---------- Catalogue index + preview ---------- */
+.x-cat{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:56px;align-items:start}
+.x-filters{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 8px}
+.x-f{padding:8px 15px;border:1px solid var(--edge);border-radius:999px;font-size:13.5px;font-weight:600;color:#cfcbc2;transition:.2s}
+.x-f:hover{border-color:var(--cream)}
+.x-f.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.x-idx li{border-bottom:1px solid var(--edge)}
+.x-idx li:first-child{border-top:1px solid var(--edge)}
+.x-idx a{display:grid;grid-template-columns:54px 1fr auto;gap:20px;align-items:center;padding:22px 6px;transition:.35s var(--ease);position:relative}
+.x-idx a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,90,54,.14),transparent);opacity:0;transition:.3s}
+.x-idx a:hover,.x-idx a.on{padding-left:20px}
+.x-idx a:hover::before,.x-idx a.on::before{opacity:1}
+.x-idx .no{color:var(--mute-d)}
+.x-idx h3{font:400 clamp(24px,2.5vw,36px)/1.1 var(--display);letter-spacing:-.015em}
+.x-idx small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+.x-idx .loc{color:var(--red);text-align:right}
+.x-idx li.hide{display:none}
+.x-prev{position:sticky;top:110px}
+.x-frame{border-radius:20px;background:var(--ink-2);border:1px solid var(--edge);padding:18px}
+.x-page{aspect-ratio:3/4;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f3ecda,#d9cba6);color:#2a1a0c;transition:background .5s}
+.x-page .ruled{position:absolute;inset:16% 12% 12%;background:repeating-linear-gradient(180deg,rgba(40,24,10,.75) 0 2px,transparent 2px 13px);opacity:.55;mask-image:linear-gradient(180deg,#000 40%,transparent 95%)}
+.x-page .glyph{position:absolute;top:5%;left:0;right:0;text-align:center;font:700 clamp(100px,12vw,180px)/1 var(--jawi);color:var(--red);transition:.4s}
+.x-page .seal{position:absolute;right:9%;bottom:8%;width:70px;height:70px;border-radius:50%;border:3px solid var(--red);opacity:.8;display:grid;place-items:center;font:700 22px var(--jawi);color:var(--red);transform:rotate(-12deg)}
+.x-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:18px 4px 4px;font-size:14px}
+.x-meta dt{color:var(--mute-d)}.x-meta dd{margin:0}
+.x-empty{display:none;padding:34px 6px;color:var(--mute)}
+.x-note{color:var(--mute-d);margin-top:26px}
+
+/* ---------- Map (full-bleed) ---------- */
+.x-map{position:relative;background:#08080a;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);overflow:hidden}
+.x-map .x-w{position:relative;z-index:2}
+.x-map-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.x-map-head p{max-width:26em;color:var(--mute)}
+.x-mapwrap{position:relative;margin-top:30px}
+.x-mapwrap svg{width:100%;height:auto;min-height:420px}
+.x-land{fill:url(#d2)}
+.x-pin{cursor:pointer}
+.x-pin .core{fill:var(--red);transition:.3s}
+.x-pin .halo{fill:var(--red);opacity:.3;animation:halo 2.4s infinite}
+.x-pin text{fill:var(--cream);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:#08080a;stroke-width:5px}
+.x-pin.dim{opacity:.15}
+.x-pin.sel .core{fill:var(--gold)}
+@keyframes halo{0%{r:6;opacity:.5}100%{r:26;opacity:0}}
+.x-dock{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:-10px;padding-bottom:30px}
+.x-readout{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin:8px 0 0;padding:22px 26px;border-radius:18px;background:var(--ink-2);border:1px solid var(--edge)}
+.x-readout b{font:400 30px/1.1 var(--display);display:block}
+.x-readout span{color:var(--mute)}
+.x-out{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px;color:var(--mute)}
+.x-out i{font-style:normal;padding:6px 14px;border:1px dashed #44444d;border-radius:999px;color:var(--cream-2);font-size:13px}
+
+/* ---------- SEMALU ---------- */
+.x-sem{position:relative;overflow:hidden;background:var(--red);color:var(--ink);padding:110px 0}
+.x-sem .roman{position:absolute;right:-2%;top:50%;transform:translateY(-52%);font:400 clamp(320px,52vw,760px)/.7 var(--display);color:rgba(10,10,12,.12);letter-spacing:-.06em;pointer-events:none;font-style:italic}
+.x-sem .x-w{position:relative}
+.x-sem .x-lab{color:rgba(10,10,12,.65)}.x-sem .x-lab::after{background:rgba(10,10,12,.25)}
+.x-sem h2{font:400 clamp(40px,6vw,92px)/.95 var(--display);letter-spacing:-.03em;max-width:12em}
+.x-sem q{quotes:none;display:block;font:italic 400 clamp(22px,2.2vw,32px)/1.3 var(--display);max-width:28em;margin:26px 0 40px}
+.x-facts{display:flex;gap:46px;flex-wrap:wrap;margin-bottom:40px}
+.x-facts div small{display:block;opacity:.65;margin-bottom:6px}
+.x-facts div b{font:600 20px/1.3 var(--sans)}
+.x-btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;background:var(--ink);color:var(--cream);font-weight:700;transition:.3s var(--ease)}
+.x-btn:hover{background:var(--cream);color:var(--ink);transform:translateX(4px)}
+.x-btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;margin-left:10px}
+
+/* ---------- Programmes: expanding panels ---------- */
+.x-pan{display:flex;gap:12px;margin-top:56px;height:460px}
+.x-pan>a{flex:1;position:relative;border-radius:26px;overflow:hidden;padding:28px;display:flex;flex-direction:column;justify-content:space-between;transition:flex .7s var(--ease);min-width:0;background:var(--ink-2);border:1px solid var(--edge)}
+.x-pan>a:hover,.x-pan>a:focus-visible{flex:3.2}
+.x-pan>a::before{content:"";position:absolute;inset:0;opacity:.9;z-index:0;transition:.5s}
+.x-pan .p1::before{background:radial-gradient(90% 70% at 100% 0,rgba(255,90,54,.55),transparent)}
+.x-pan .p2::before{background:radial-gradient(90% 70% at 100% 0,rgba(232,194,106,.5),transparent)}
+.x-pan .p3::before{background:radial-gradient(90% 70% at 100% 0,rgba(207,227,180,.45),transparent)}
+.x-pan .p4::before{background:radial-gradient(90% 70% at 100% 0,rgba(140,160,255,.45),transparent)}
+.x-pan>a>*{position:relative;z-index:1}
+.x-sem .x-lab b{color:var(--ink)}
+.x-pan .no{font:400 70px/1 var(--display);color:rgba(241,235,221,.35)}
+.x-pan h3{font:400 clamp(26px,2.4vw,38px)/1.05 var(--display);letter-spacing:-.02em}
+.x-pan p{color:#cfcbc2;font-size:15px;max-width:22em;opacity:0;max-height:0;transition:.5s var(--ease);margin-top:0}
+.x-pan>a:hover p{opacity:1;max-height:120px;margin-top:10px}
+.x-pan .tg{align-self:flex-start;padding:5px 12px;border:1px solid rgba(241,235,221,.4);border-radius:999px}
+
+/* ---------- Downloads: file tray ---------- */
+.x-tray{margin-top:50px;border-top:2px solid var(--ink)}
+.x-tray a{display:grid;grid-template-columns:90px 1fr 220px 140px;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid #cfc6b0;transition:.35s var(--ease);position:relative}
+.x-tray a:hover{padding-left:20px;background:var(--cream-2)}
+.x-tray .ext{padding:5px 0;text-align:center;border-radius:6px;background:var(--ink);color:var(--cream);width:62px}
+.x-tray h3{font:400 clamp(24px,2.4vw,34px)/1.1 var(--display)}
+.x-tray small{color:var(--mute-d)}
+.x-tray .go{text-align:right;font-weight:800;padding-right:6px}
+.x-tray a:hover .go{color:var(--red)}
+
+/* ---------- Contact ---------- */
+.x-contact{padding:130px 0 60px}
+.x-mega{display:block;font:400 clamp(60px,14vw,240px)/.85 var(--display);letter-spacing:-.05em;margin:30px 0 70px;transition:.4s var(--ease)}
+.x-mega em{color:var(--red);transition:.4s var(--ease);display:inline-block}
+.x-mega:hover em{transform:translateX(24px) rotate(-8deg)}
+.x-cgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-top:36px;border-top:1px solid var(--edge)}
+.x-cgrid h3{color:var(--mute);margin-bottom:14px;font-weight:500}
+.x-cgrid p,.x-cgrid address{font-style:normal;color:#d6d2c8;line-height:1.7}
+.x-cgrid b{color:var(--cream)}
+.x-foot{margin-top:110px;overflow:hidden;border-top:1px solid var(--edge);padding-top:26px}
+.x-foot .wm{font:400 clamp(70px,17vw,300px)/.8 var(--display);letter-spacing:-.05em;color:var(--ink-3);white-space:nowrap;margin-left:-.03em;user-select:none}
+.x-foot-b{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0 30px;color:var(--mute-d)}
+.x-foot-b a:hover{color:var(--cream)}
+
+/* ---------- Command palette ---------- */
+.x-pal{position:fixed;inset:0;z-index:300;background:rgba(5,5,7,.7);backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+.x-pal.open{display:flex}
+.x-pbox{width:min(680px,92vw);background:var(--ink-2);border:1px solid var(--edge);border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.6);overflow:hidden}
+.x-pbox input{width:100%;padding:24px 26px;background:none;border:0;border-bottom:1px solid var(--edge);color:var(--cream);font:500 20px var(--sans);outline:0}
+.x-pl{max-height:50vh;overflow:auto;padding:8px}
+.x-pl a{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:12px}
+.x-pl a:hover,.x-pl a.f{background:var(--ink-3)}
+.x-pl small{color:var(--mute)}
+.x-pl .g{padding:12px 18px 4px;color:var(--mute-d)}
+.x-pf{padding:12px 20px;border-top:1px solid var(--edge);color:var(--mute-d);display:flex;gap:18px}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .x-links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;background:var(--ink-2);border:1px solid var(--edge);border-radius:22px;padding:10px}
+  .x-links.open{display:flex}
+  .x-drop{position:static;opacity:1;visibility:visible;transform:none;border:0;padding:0 0 0 14px;background:none}
+  .x-burger{display:block}
+  .x-nav{width:calc(100vw - 24px);justify-content:space-between}
+  .x-logo{border:0;margin:0}
+  .x-k kbd{display:none}
+  .x-hero-low,.x-cat,.x-cgrid{grid-template-columns:1fr}
+  .x-prev{position:static}
+  .t-about,.t-num,.t-small,.t-vis,.t-mis,.t-obj{grid-column:span 12}
+  .x-pan{flex-direction:column;height:auto}
+  .x-pan>a{min-height:150px}.x-pan>a:hover{flex:1}
+  .x-pan p{opacity:1;max-height:none;margin-top:10px}
+  .x-tray a{grid-template-columns:70px 1fr 100px}.x-tray a small:nth-of-type(1){display:none}
+  .x-leaf.a{opacity:.35}.x-leaf.b,.x-leaf.c{display:none}
+}
+@media (max-width:640px){
+  .x-w{padding:0 20px}
+  .x-sec{padding:80px 0}
+  .x-idx a{grid-template-columns:36px 1fr}.x-idx .loc{display:none}
+  .x-tray a{grid-template-columns:1fr}.x-tray .go,.x-tray .ext{display:none}
+  .x-cmd kbd{display:none}
+}
+</style>
+</head>
+<body>
+<a class="x-skip" href="#main">Langkau ke kandungan</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="d2" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#44444e"/></pattern>
+</defs></svg>
+
+<!-- Floating nav -->
+<nav class="x-nav" aria-label="Menu utama">
+  <a class="x-logo" href="#top"><i aria-hidden="true">ت</i>Tinta Melayu</a>
+  <ul class="x-links" id="links">
+    <li><a href="#top" class="on">Utama</a></li>
+    <li><a href="#tentang">Tentang Kami ▾</a>
+      <div class="x-drop"><a href="#tentang">Latar Belakang</a><a href="#tentang">Visi &amp; Misi</a><a href="#hubungi">Pasukan Penyelidik</a></div></li>
+    <li><a href="#bidang">Bidang Kajian</a></li>
+    <li><a href="#katalog">Katalog Manuskrip</a></li>
+    <li><a href="#program">Program ▾</a>
+      <div class="x-drop"><a href="#semalu">SEMALU IV</a><a href="#program">Pertandingan Mewarna</a><a href="#program">Lawatan &amp; Perkongsian</a><a href="#program">Kajian Lapangan</a></div></li>
+    <li><a href="#penerbitan">Penerbitan</a></li>
+    <li><a href="#hubungi">Hubungi</a></li>
+  </ul>
+  <button class="x-k" id="open-pal" aria-label="Cari"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari <kbd>Ctrl K</kbd></button>
+  <button class="x-burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<header class="x-hero" id="top">
+  <div class="x-gridlines" aria-hidden="true"></div>
+  <div class="x-leaf a" data-p="18"></div><div class="x-leaf b" data-p="-26"></div><div class="x-leaf c" data-p="40"></div>
+  <div class="x-w" style="width:100%">
+    <div class="x-eyebrow mono rv"><span class="x-dot"></span><b>Pusat Penyelidikan Manuskrip Alam Melayu</b><span>ATMA · UKM</span><span>Est. 2010</span></div>
+    <h1 class="x-title rv"><span>Tinta</span><span class="l2">Melayu</span><i class="jw" aria-hidden="true" style="font-style:normal">تينتا</i></h1>
+    <div class="x-hero-low">
+      <p class="rv">Menjejak warisan yang <b>tertulis dalam tinta</b>. Kami mengkaji, memulihara dan mendigitalkan manuskrip Jawi Alam Melayu — khazanah ilmu yang kini tersebar di lebih <b>150 perpustakaan, arkib dan muzium</b> di seluruh dunia.</p>
+      <div class="rv">
+        <button class="x-cmd" id="cmd2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Cari judul, pengarang atau tempat simpanan…</span><kbd>Ctrl K</kbd></button>
+        <p class="x-hint mono">Cuba: hikayat · leiden · falak · kitab tib</p>
+      </div>
+    </div>
+  </div>
+  <div class="x-tick" aria-hidden="true"><div>
+    <span class="mono">±10,000 judul manuskrip Jawi</span><span class="mono">150+ institusi pemegang</span><span class="mono">95% masih belum dikaji</span><span class="mono">Leiden · London · Paris · Berlin · Frankfurt</span><span class="mono">SEMALU IV · Frankfurt 2026</span>
+    <span class="mono">±10,000 judul manuskrip Jawi</span><span class="mono">150+ institusi pemegang</span><span class="mono">95% masih belum dikaji</span><span class="mono">Leiden · London · Paris · Berlin · Frankfurt</span><span class="mono">SEMALU IV · Frankfurt 2026</span>
+  </div></div>
+</header>
+
+<!-- ============ ABOUT / BENTO ============ -->
+<section class="x-sec x-cream" id="tentang">
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>01</b> Tentang Kami</div>
+    <h2 class="x-h2 rv">Menjaga suara para penulis <em>Alam Melayu.</em></h2>
+    <div class="x-bento">
+      <article class="x-t t-about rv"><span class="mono">Latar belakang</span><p>Pusat Penyelidikan Manuskrip Alam Melayu (PPMAM) ditubuhkan pada tahun 2010 di bawah Institut Alam dan Tamadun Melayu (ATMA), UKM — menjalankan penyelidikan terhadap manuskrip Melayu lama bertulisan Jawi, serta manuskrip mengenai Alam Melayu yang tersimpan di luar rantau ini.</p><a class="x-btn" href="#hubungi" style="align-self:flex-start;margin-top:30px">Pasukan penyelidik →</a></article>
+      <article class="x-t t-num rv"><span class="mono" style="color:rgba(10,10,12,.6)">Baru ±5% dikaji</span><div class="big"><span data-count="95">95</span>%</div><p>manuskrip Jawi masih menunggu untuk dibaca, disunting dan difahami.</p></article>
+      <div class="x-t t-small rv"><div><div class="n"><span data-count="2010" data-plain="1">2010</span></div><small>Ditubuhkan di bawah ATMA</small></div><div><div class="n"><span data-count="150">150</span>+</div><small>Perpustakaan, arkib &amp; muzium</small></div></div>
+      <article class="x-t t-vis rv"><span class="mono">Visi</span><p>Menjadi pusat rujukan utama dunia bagi penyelidikan manuskrip Alam Melayu.</p><div class="x-ghost">Kandungan contoh — sahkan dengan pusat</div></article>
+      <article class="x-t t-mis rv"><span class="mono">Misi</span><p>Mengkaji, memulihara dan menyebarluaskan ilmu dalam manuskrip Melayu melalui penyelidikan, pendigitalan dan inovasi.</p><div class="x-ghost" style="color:rgba(10,10,12,.55)">Kandungan contoh — sahkan dengan pusat</div></article>
+      <article class="x-t t-obj rv"><span class="mono">Objektif</span><p>Mendokumentasi lokasi manuskrip · Kajian filologi &amp; kodikologi berimpak · Katalog yang boleh diakses umum · Memupuk minat generasi muda.</p></article>
+      <article class="x-t t-ketua rv"><div class="who"><span class="x-av">RM</span><div><b>Ts. Dr. Ros Mahwati Ahmad Zakaria</b><br><span style="color:#5e5c57">Ketua Pusat</span></div></div><span class="mono" style="color:#5e5c57">Tel: 03-8921 5822 / 3323 / 3645</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOGUE ============ -->
+<section class="x-sec" id="katalog">
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>02</b> Katalog Manuskrip</div>
+    <h2 class="x-h2 rv">Cari naskhah. <em>Buka</em> halamannya.</h2>
+    <div class="x-filters rv" id="filters" role="group" aria-label="Kategori">
+      <button class="x-f on" data-c="all">Semua</button><button class="x-f" data-c="agama">Agama &amp; Tasawuf</button><button class="x-f" data-c="sastera">Hikayat &amp; Sastera</button><button class="x-f" data-c="undang">Undang-undang</button><button class="x-f" data-c="warkah">Warkah</button><button class="x-f" data-c="perubatan">Perubatan</button><button class="x-f" data-c="astronomi">Astronomi</button><button class="x-f" data-c="sains">Sains &amp; Teknologi</button>
+    </div>
+    <div class="x-cat">
+      <ul class="x-idx rv" id="idx">
+        <li data-c="sastera"><a href="#" data-g="ح" data-bg="#f3ecda,#d9cba6" data-t="Hikayat contoh: kisah pahlawan" data-l="Leiden" data-k="Hikayat &amp; Sastera" data-y="Abad ke-19" data-s="MS-0001 (contoh)"><span class="no mono">01</span><div><h3>Hikayat contoh: kisah pahlawan</h3><small>Hikayat &amp; Sastera · Abad ke-19</small></div><span class="loc mono">Leiden</span></a></li>
+        <li data-c="perubatan"><a href="#" data-g="ط" data-bg="#d6e6c3,#a9c58a" data-t="Kitab tib: petua &amp; ubat tradisional" data-l="London" data-k="Perubatan" data-y="Abad ke-18" data-s="MS-0002 (contoh)"><span class="no mono">02</span><div><h3>Kitab tib: petua &amp; ubat tradisional</h3><small>Perubatan · Abad ke-18</small></div><span class="loc mono">London</span></a></li>
+        <li data-c="astronomi"><a href="#" data-g="ف" data-bg="#c9cdf0,#8f97d6" data-t="Risalah falak &amp; takwim pelayaran" data-l="Paris" data-k="Astronomi" data-y="Abad ke-19" data-s="MS-0003 (contoh)"><span class="no mono">03</span><div><h3>Risalah falak &amp; takwim pelayaran</h3><small>Astronomi · Abad ke-19</small></div><span class="loc mono">Paris</span></a></li>
+        <li data-c="warkah"><a href="#" data-g="ر" data-bg="#f1d3c8,#dba08a" data-t="Warkah diraja kepada pembesar asing" data-l="Berlin" data-k="Warkah" data-y="Abad ke-19" data-s="MS-0004 (contoh)"><span class="no mono">04</span><div><h3>Warkah diraja kepada pembesar asing</h3><small>Warkah · Abad ke-19</small></div><span class="loc mono">Berlin</span></a></li>
+        <li data-c="agama"><a href="#" data-g="ن" data-bg="#f0dfae,#d9b862" data-t="Kitab tasawuf Nusantara" data-l="Frankfurt" data-k="Agama &amp; Tasawuf" data-y="Abad ke-18" data-s="MS-0005 (contoh)"><span class="no mono">05</span><div><h3>Kitab tasawuf Nusantara</h3><small>Agama &amp; Tasawuf · Abad ke-18</small></div><span class="loc mono">Frankfurt</span></a></li>
+        <li data-c="undang"><a href="#" data-g="ق" data-bg="#d3dde8,#9db1c9" data-t="Kanun &amp; adat perlembagaan negeri" data-l="Kuala Lumpur" data-k="Undang-undang" data-y="Abad ke-19" data-s="MS-0006 (contoh)"><span class="no mono">06</span><div><h3>Kanun &amp; adat perlembagaan negeri</h3><small>Undang-undang · Abad ke-19</small></div><span class="loc mono">Kuala Lumpur</span></a></li>
+        <li data-c="sains"><a href="#" data-g="ص" data-bg="#e2e2e6,#b6b6c0" data-t="Pertukangan &amp; pembinaan kapal" data-l="Bangi" data-k="Sains &amp; Teknologi" data-y="Abad ke-19" data-s="MS-0007 (contoh)"><span class="no mono">07</span><div><h3>Pertukangan &amp; pembinaan kapal</h3><small>Sains &amp; Teknologi · Abad ke-19</small></div><span class="loc mono">Bangi</span></a></li>
+      </ul>
+      <aside class="x-prev rv" aria-live="polite">
+        <div class="x-frame">
+          <div class="x-page" id="pg"><div class="ruled"></div><div class="glyph" id="pgG">ح</div><div class="seal">ت</div></div>
+          <dl class="x-meta"><dt class="mono">Tajuk</dt><dd id="mT">Hikayat contoh: kisah pahlawan</dd><dt class="mono">Simpanan</dt><dd id="mL">Leiden</dd><dt class="mono">Kategori</dt><dd id="mK">Hikayat &amp; Sastera</dd><dt class="mono">Tempoh</dt><dd id="mY">Abad ke-19</dd><dt class="mono">Rujukan</dt><dd id="mS">MS-0001 (contoh)</dd></dl>
+        </div>
+      </aside>
+    </div>
+    <p class="x-empty" id="empty">Tiada padanan. Cuba kategori lain.</p>
+    <p class="x-note mono">Data contoh — katalog sebenar akan disambung kemudian · <a href="#" style="color:var(--red)">Buka katalog penuh →</a></p>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section class="x-sec x-map" id="bidang">
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>03</b> Bidang Kajian</div>
+    <div class="x-map-head rv"><h2 class="x-h2">Peta <em>penyelidikan</em><br>Alam Melayu</h2><p>Pilih bidang kajian untuk melihat lokasi naskhah yang dikaji, atau klik terus pada peta.</p></div>
+    <div class="x-filters rv" id="fields" style="margin-top:36px">
+      <button class="x-f on" data-f="all">Semua bidang</button><button class="x-f" data-f="filologi">Filologi &amp; Kodikologi</button><button class="x-f" data-f="konservasi">Konservasi</button><button class="x-f" data-f="sains">Sains &amp; Teknologi</button><button class="x-f" data-f="digital">Pendigitalan</button><button class="x-f" data-f="edu">Teknologi Pendidikan</button><button class="x-f" data-f="seni">Seni Iluminasi</button>
+    </div>
+    <div class="x-mapwrap rv">
+      <svg viewBox="0 0 800 460" role="img" aria-label="Peta gaya Alam Melayu dengan penanda lokasi">
+        <path class="x-land" d="M250 20 L300 30 L320 90 L310 150 L345 200 L372 245 L352 268 L320 240 L292 190 L270 130 L255 70Z"/>
+        <path class="x-land" d="M130 170 L190 205 L255 262 L318 322 L330 352 L296 348 L222 300 L160 240 L120 196Z"/>
+        <path class="x-land" d="M340 388 L420 380 L520 392 L556 410 L500 420 L400 414Z"/>
+        <path class="x-land" d="M470 190 L525 160 L590 175 L632 230 L630 300 L585 340 L520 335 L480 285 L462 235Z"/>
+        <path class="x-land" d="M660 230 L700 255 L690 300 L710 340 L676 330 L664 285Z"/>
+        <path class="x-land" d="M610 80 L660 70 L690 110 L650 140 L615 120Z"/>
+        <g class="x-pin sel" data-f="filologi digital seni" data-n="Bangi, Selangor" data-d="Ibu pejabat PPMAM · Aras 4, ATMA UKM" transform="translate(333 262)"><circle class="halo" r="6"/><circle class="core" r="6"/><text x="12" y="4">Bangi</text></g>
+        <g class="x-pin" data-f="filologi konservasi" data-n="Pattani, Selatan Thai" data-d="Naskhah Jawi Patani · contoh" transform="translate(300 105)"><circle class="halo" r="6"/><circle class="core" r="6"/><text x="12" y="4">Pattani</text></g>
+        <g class="x-pin" data-f="filologi seni" data-n="Aceh, Sumatera" data-d="Hikayat &amp; kitab Aceh · contoh" transform="translate(142 178)"><circle class="halo" r="6"/><circle class="core" r="6"/><text x="12" y="4">Aceh</text></g>
+        <g class="x-pin" data-f="sains edu" data-n="Palembang, Sumatera" data-d="Kajian lapangan · contoh" transform="translate(262 308)"><circle class="halo" r="6"/><circle class="core" r="6"/><text x="12" y="4">Palembang</text></g>
+        <g class="x-pin" data-f="digital konservasi" data-n="Jakarta, Jawa" data-d="Pendigitalan koleksi · contoh" transform="translate(420 396)"><circle class="halo" r="6"/><circle class="core" r="6"/><text x="12" y="4">Jakarta</text></g>
+        <g class="x-pin" data-f="sains edu" data-n="Brunei Darussalam" data-d="Perkongsian koleksi · contoh" transform="translate(528 192)"><circle class="halo" r="6"/><circle class="core" r="6"/><text x="12" y="4">Brunei</text></g>
+        <g class="x-pin" data-f="seni filologi" data-n="Makassar, Sulawesi" data-d="Naskhah Bugis-Makassar · contoh" transform="translate(680 320)"><circle class="halo" r="6"/><circle class="core" r="6"/><text x="12" y="4">Makassar</text></g>
+      </svg>
+    </div>
+    <div class="x-readout rv"><div><span class="mono">Lokasi dipilih</span><b id="rN">Bangi, Selangor</b><span id="rD">Ibu pejabat PPMAM · Aras 4, ATMA UKM</span></div><a class="x-btn" href="#katalog">Cari naskhah →</a></div>
+    <div class="x-out rv"><span class="mono">Koleksi di luar rantau</span><i>Leiden</i><i>London</i><i>Paris</i><i>Berlin</i><i>Frankfurt</i></div>
+    <p class="x-note mono">Lokasi &amp; catatan contoh — sahkan dengan pusat · peta digayakan, bukan skala sebenar</p>
+  </div>
+</section>
+
+<!-- ============ SEMALU ============ -->
+<section class="x-sem" id="semalu">
+  <div class="roman" aria-hidden="true">IV</div>
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>04</b> Sorotan program</div>
+    <h2 class="rv">Seminar Antarabangsa Manuskrip Melayu ke-4</h2>
+    <q class="rv">“Pelestarian Warisan Manuskrip Alam Melayu Melalui Penyelidikan dan Inovasi”</q>
+    <div class="x-facts rv"><div><small class="mono">Tarikh</small><b>21 – 23 Julai 2026</b></div><div><small class="mono">Lokasi</small><b>Goethe University Frankfurt, Jerman</b></div><div><small class="mono">Status</small><b>Telah berlangsung</b></div></div>
+    <div class="rv"><a class="x-btn" href="#">Lihat sorotan →</a><a class="x-btn o" href="#">Galeri foto</a></div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMMES ============ -->
+<section class="x-sec" id="program">
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>05</b> Program &amp; Aktiviti</div>
+    <h2 class="x-h2 rv">Manuskrip, <em>keluar</em> dari rak.</h2>
+    <div class="x-pan rv">
+      <a class="p1" href="#"><span class="no">01</span><div><span class="tg mono">Seminar</span><h3 style="margin-top:14px">SEMALU IV</h3><p>Seminar antarabangsa tentang pelestarian manuskrip Alam Melayu, Frankfurt 2026.</p></div></a>
+      <a class="p2" href="#"><span class="no">02</span><div><span class="tg mono">Komuniti</span><h3 style="margin-top:14px">Pertandingan Mewarna</h3><p>Memperkenalkan seni iluminasi ragam hias mushaf kepada kanak-kanak dan belia.</p></div></a>
+      <a class="p3" href="#"><span class="no">03</span><div><span class="tg mono">Komuniti</span><h3 style="margin-top:14px">Lawatan &amp; Perkongsian</h3><p>Sesi lawatan institusi dan pertukaran ilmu antara pengkaji dan orang awam.</p></div></a>
+      <a class="p4" href="#"><span class="no">04</span><div><span class="tg mono">Lapangan</span><h3 style="margin-top:14px">Kajian Lapangan</h3><p>Penjejakan dan pendokumentasian naskhah di lokasi simpanan.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOADS ============ -->
+<section class="x-sec x-cream" id="penerbitan">
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>06</b> Penerbitan &amp; Muat Turun</div>
+    <h2 class="x-h2 rv">Bahan untuk penyelidik <em>&amp; orang awam.</em></h2>
+    <div class="x-tray rv">
+      <a href="#"><span class="ext mono">PDF</span><h3>Prosiding SEMALU IV</h3><small class="mono">Seminar · 2026</small><span class="go">Muat turun ↓</span></a>
+      <a href="#"><span class="ext mono">PDF</span><h3>Garis Panduan Pengendalian Manuskrip</h3><small class="mono">Panduan · Konservasi</small><span class="go">Muat turun ↓</span></a>
+      <a href="#"><span class="ext mono">PDF</span><h3>Borang Permohonan Akses Manuskrip</h3><small class="mono">Borang · Perkhidmatan</small><span class="go">Muat turun ↓</span></a>
+      <a href="#"><span class="ext mono">PDF</span><h3>Templat Mewarna Ragam Hias Mushaf</h3><small class="mono">Aktiviti · Pertandingan</small><span class="go">Muat turun ↓</span></a>
+    </div>
+    <p class="x-note mono" style="color:var(--mute-d)">Senarai contoh — pautan sebenar akan disambung kemudian</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="x-contact" id="hubungi">
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>07</b> Hubungi Kami</div>
+    <a class="x-mega rv" href="#">Datang<br>berkunjung <em>→</em></a>
+    <div class="x-cgrid rv">
+      <div><h3 class="mono">Alamat</h3><address>Pusat Penyelidikan Manuskrip Alam Melayu<br>Aras 4, Institut Alam dan Tamadun Melayu (ATMA)<br>Universiti Kebangsaan Malaysia<br>43600 Bangi, Selangor</address></div>
+      <div><h3 class="mono">Ketua Pusat</h3><p><b>Ts. Dr. Ros Mahwati Ahmad Zakaria</b><br>03-8921 5822 / 3323 / 3645<br>Faks: 03-8925 4698</p></div>
+      <div><h3 class="mono">Pegawai Tadbir</h3><p><b>Encik Aqilul Na'im Fitri Abd Kader</b><br>03-8921 4166</p></div>
+    </div>
+    <footer class="x-foot">
+      <div class="wm" aria-hidden="true">Tinta Melayu</div>
+      <div class="x-foot-b mono"><span>© 2026 PPMAM, ATMA UKM</span><span><a href="#">ATMA</a> · <a href="#">UKM</a> · <a href="#">Perpustakaan Tun Seri Lanang</a></span><a href="#top">Ke atas ↑</a></div>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- Command palette -->
+<div class="x-pal" id="pal" role="dialog" aria-modal="true" aria-label="Carian">
+  <div class="x-pbox">
+    <input id="pin" type="search" placeholder="Cari manuskrip atau halaman…" autocomplete="off" />
+    <div class="x-pl" id="plist"></div>
+    <div class="x-pf mono"><span>↑↓ pilih</span><span>Enter buka</span><span>Esc tutup</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.from((r||document).querySelectorAll(s))};
+
+  // mobile menu
+  var burger=$('#burger'),links=$('#links');
+  burger.onclick=function(){var o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+  links.onclick=function(e){if(e.target.closest('a'))links.classList.remove('open')};
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  $$('.rv').forEach(function(el){io.observe(el)});
+  setTimeout(function(){$$('.rv').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},50);
+
+  // hero parallax
+  var leaves=$$('.x-leaf');
+  addEventListener('mousemove',function(e){
+    var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    leaves.forEach(function(l){var p=+l.dataset.p;l.style.translate=(x*p)+'px '+(y*p)+'px'});
+  },{passive:true});
+  addEventListener('scroll',function(){var s=scrollY;leaves.forEach(function(l,i){l.style.marginTop=(s*(.08+i*.05))+'px'})},{passive:true});
+
+  // counters
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;co.unobserve(e.target);
+    var el=e.target,to=+el.dataset.count,t0=performance.now();
+    (function f(t){var p=Math.min(1,(t-t0)/1500),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(f)})(t0);
+  })},{threshold:.6});
+  $$('[data-count]').forEach(function(el){co.observe(el)});
+
+  // catalogue: filter + live preview
+  var cat='all',rows=$$('#idx li');
+  function preview(a){
+    $$('#idx a').forEach(function(x){x.classList.remove('on')});a.classList.add('on');
+    var bg=a.dataset.bg.split(',');
+    $('#pg').style.background='linear-gradient(135deg,'+bg[0]+','+bg[1]+')';
+    $('#pgG').textContent=a.dataset.g;
+    $('#mT').innerHTML=a.dataset.t;$('#mL').textContent=a.dataset.l;$('#mK').innerHTML=a.dataset.k;$('#mY').textContent=a.dataset.y;$('#mS').textContent=a.dataset.s;
+  }
+  $$('#idx a').forEach(function(a){
+    a.addEventListener('mouseenter',function(){preview(a)});
+    a.addEventListener('focus',function(){preview(a)});
+    a.addEventListener('click',function(e){e.preventDefault();preview(a)});
+  });
+  preview($('#idx a'));
+  $('#filters').onclick=function(e){
+    var b=e.target.closest('.x-f');if(!b)return;
+    $$('#filters .x-f').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cat=b.dataset.c;
+    var n=0,first=null;
+    rows.forEach(function(r){var ok=cat==='all'||r.dataset.c===cat;r.classList.toggle('hide',!ok);if(ok){n++;if(!first)first=r}});
+    $('#empty').style.display=n?'none':'block';if(first)preview($('a',first));
+  };
+
+  // map
+  var pins=$$('.x-pin');
+  function sel(p){pins.forEach(function(x){x.classList.remove('sel')});p.classList.add('sel');$('#rN').textContent=p.dataset.n;$('#rD').innerHTML=p.dataset.d}
+  $('#fields').onclick=function(e){
+    var b=e.target.closest('.x-f');if(!b)return;
+    $$('#fields .x-f').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    var f=b.dataset.f,first=null;
+    pins.forEach(function(p){var m=f==='all'||p.dataset.f.split(' ').indexOf(f)>-1;p.classList.toggle('dim',!m);if(m&&!first)first=p});
+    if(first)sel(first);
+  };
+  pins.forEach(function(p){p.addEventListener('click',function(){sel(p)})});
+
+  // command palette
+  var items=[
+    {g:'Halaman',t:'Tentang Kami',s:'Latar belakang, visi, misi',h:'#tentang'},
+    {g:'Halaman',t:'Bidang Kajian',s:'Peta penyelidikan',h:'#bidang'},
+    {g:'Halaman',t:'Katalog Manuskrip',s:'Cari naskhah',h:'#katalog'},
+    {g:'Halaman',t:'SEMALU IV',s:'Frankfurt 2026',h:'#semalu'},
+    {g:'Halaman',t:'Program & Aktiviti',s:'Seminar, komuniti, lapangan',h:'#program'},
+    {g:'Halaman',t:'Penerbitan & Muat Turun',s:'Dokumen PDF',h:'#penerbitan'},
+    {g:'Halaman',t:'Hubungi Kami',s:'Alamat & telefon',h:'#hubungi'}
+  ];
+  $$('#idx a').forEach(function(a){items.push({g:'Manuskrip (contoh)',t:a.dataset.t.replace(/&amp;/g,'&'),s:a.dataset.k.replace(/&amp;/g,'&')+' · '+a.dataset.l,h:'#katalog'})});
+  var pal=$('#pal'),pin=$('#pin'),pl=$('#plist'),cur=0,shown=[];
+  function render(){
+    var q=pin.value.trim().toLowerCase(),g='',h='';
+    shown=items.filter(function(i){return !q||(i.t+' '+i.s).toLowerCase().indexOf(q)>-1});
+    shown.forEach(function(i,n){if(i.g!==g){g=i.g;h+='<div class="g mono">'+g+'</div>'}
+      h+='<a href="'+i.h+'" data-n="'+n+'" class="'+(n===cur?'f':'')+'"><span>'+i.t.replace(/&/g,'&amp;')+'</span><small>'+i.s.replace(/&/g,'&amp;')+'</small></a>'});
+    pl.innerHTML=h||'<div class="g mono" style="padding:24px 18px">Tiada padanan</div>';
+  }
+  function open(){pal.classList.add('open');pin.value='';cur=0;render();setTimeout(function(){pin.focus()},20)}
+  function close(){pal.classList.remove('open')}
+  $('#open-pal').onclick=open;$('#cmd2').onclick=open;
+  pal.onclick=function(e){if(e.target===pal||e.target.closest('a'))close()};
+  pin.oninput=function(){cur=0;render()};
+  addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();return}
+    if(!pal.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowDown'){e.preventDefault();cur=Math.min(cur+1,shown.length-1);render()}
+    if(e.key==='ArrowUp'){e.preventDefault();cur=Math.max(cur-1,0);render()}
+    if(e.key==='Enter'&&shown[cur]){location.hash=shown[cur].h;close()}
+  });
+})();
+</script>
+</body>
+</html>
