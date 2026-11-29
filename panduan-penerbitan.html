@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panduan Penerbitan — Tinta Melayu</title>
+<meta name="description" content="Garis panduan penghantaran dan penerbitan manuskrip di PPMAM, ATMA UKM." />
+<link rel="icon" type="image/png" href="logo/Kufi-PPMAM-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tinta-v2.css" />
+<style>
+
+.g-main{padding:130px 0 40px}
+.g-hero h1{font:400 clamp(48px,8vw,128px)/.95 var(--display);letter-spacing:-.035em;margin:0 0 24px}
+.g-hero h1 em{color:var(--red)}
+.g-hero p{max-width:36em;color:#cfcbc2;font-size:19px}
+.g-ex{display:inline-block;margin-bottom:20px;padding:5px 12px;border:1px dashed var(--mute);border-radius:999px;color:var(--mute)}
+.g-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;margin-top:70px;align-items:start}
+.g-toc{position:sticky;top:100px;display:flex;flex-direction:column;border-left:1px solid var(--edge)}
+.g-toc a{padding:10px 18px;color:var(--mute);font-size:15px;border-left:2px solid transparent;margin-left:-1px;transition:.3s}
+.g-toc a:hover,.g-toc a.on{color:var(--cream);border-left-color:var(--red)}
+.g-steps{counter-reset:s;display:flex;flex-direction:column;gap:18px}
+.g-step{background:var(--ink-2);border:1px solid var(--edge);border-radius:24px;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:70px 1fr;gap:20px;scroll-margin-top:100px}
+.g-step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:400 56px/1 var(--display);color:var(--red)}
+.g-step h2{font:400 clamp(28px,3vw,40px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 10px}
+.g-step p,.g-step li{color:#cfcbc2;margin:0 0 8px}
+.g-step ul{margin:10px 0 0;padding-left:20px}
+.g-dl{margin-top:90px}
+.g-dl h2{font:400 clamp(32px,4vw,56px)/1 var(--display);letter-spacing:-.025em;margin:0 0 30px}
+.g-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.g-file{display:flex;gap:16px;align-items:center;padding:20px 22px;border:1px solid var(--edge);border-radius:20px;background:var(--ink-2);transition:.3s var(--ease)}
+.g-file:hover{border-color:var(--red);transform:translateY(-4px)}
+.g-file .ft{width:46px;height:56px;border-radius:8px;background:var(--cream);color:var(--ink);display:grid;place-items:center;font:700 11px var(--mono)}
+.g-file b{display:block;font-weight:700}.g-file small{color:var(--mute)}
+.g-help{margin-top:70px;border-radius:28px;background:var(--red);color:var(--ink);padding:clamp(28px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.g-help h2{font:400 clamp(32px,4vw,56px)/1 var(--display);letter-spacing:-.025em;margin:0;max-width:14em}
+@media (max-width:900px){.g-wrap{grid-template-columns:1fr}.g-toc{position:static;flex-direction:row;overflow-x:auto;border:0}.g-step{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="x-skip" href="#main">Langkau ke kandungan</a>
+
+<nav class="x-nav" aria-label="Menu utama">
+  <a class="x-logo" href="second.html#top" aria-label="Tinta Melayu — PPMAM"><img src="logo/Kufi-PPMAM-mark.png" alt="" width="34" height="34" />Tinta Melayu</a>
+  <ul class="x-links" id="links">
+    <li><a href="second.html#top">Utama</a></li>
+    <li><a href="second.html#tentang">Tentang Kami ▾</a>
+      <div class="x-drop"><a href="second.html#tentang">Latar Belakang</a><a href="second.html#tentang">Visi &amp; Misi</a><a href="second.html#hubungi">Pasukan Penyelidik</a></div></li>
+    <li><a href="katalog.html">Katalog Manuskrip</a></li>
+    <li><a href="second.html#bidang">Bidang Kajian</a></li>
+    <li><a href="second.html#program">Program ▾</a>
+      <div class="x-drop"><a href="second.html#semalu">SEMALU IV</a><a href="second.html#program">Pertandingan Mewarna</a><a href="second.html#program">Lawatan &amp; Perkongsian</a><a href="second.html#program">Kajian Lapangan</a></div></li>
+    <li><a href="panduan-penerbitan.html" class="on">Panduan Penerbitan</a></li>
+    <li><a href="second.html#hubungi">Hubungi</a></li>
+  </ul>
+  <a class="x-k" href="katalog.html" aria-label="Cari katalog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari <kbd>Ctrl K</kbd></a>
+  <button class="x-burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<main id="main" class="g-main"><div class="x-w">
+  <header class="g-hero">
+    <span class="g-ex mono">Kandungan contoh — ganti dengan garis panduan sebenar</span>
+    <div class="x-lab mono"><b>→</b> Panduan Penerbitan</div>
+    <h1>Terbitkan karya <em>anda</em> bersama kami.</h1>
+    <p>Langkah demi langkah untuk penulis dan penyelidik yang ingin menerbitkan kajian manuskrip melalui Pusat Penyelidikan Manuskrip Alam Melayu.</p>
+  </header>
+  <div class="g-wrap">
+    <nav class="g-toc mono" aria-label="Kandungan halaman"><a href="#s1">Sediakan manuskrip</a><a href="#s2">Semak format &amp; templat</a><a href="#s3">Hantar kepada pusat</a><a href="#s4">Penilaian rakan sebaya</a><a href="#s5">Pembetulan &amp; penerbitan</a><a href="#muat-turun">Muat turun</a></nav>
+    <div>
+      <div class="g-steps"><article class="g-step" id="s1"><div><h2>Sediakan manuskrip</h2><p>Pastikan manuskrip lengkap dan mengikut format yang ditetapkan sebelum dihantar.</p><ul><li>Panjang dan struktur: [contoh — sahkan dengan pusat]</li><li>Abstrak dalam Bahasa Melayu dan Inggeris</li><li>Rujukan mengikut gaya yang ditetapkan</li></ul></div></article><article class="g-step" id="s2"><div><h2>Semak format &amp; templat</h2><p>Muat turun templat rasmi dan gunakan untuk menyusun dokumen anda.</p><ul><li>Gunakan templat Word rasmi</li><li>Jawi / rumi: [contoh] ikut garis panduan transliterasi</li></ul></div></article><article class="g-step" id="s3"><div><h2>Hantar kepada pusat</h2><p>Hantar fail dan borang penghantaran melalui e-mel atau secara bersemuka.</p><ul><li>E-mel: [contoh — alamat rasmi pusat]</li><li>Sertakan borang pengesahan penulis</li></ul></div></article><article class="g-step" id="s4"><div><h2>Penilaian rakan sebaya</h2><p>Manuskrip dinilai oleh penilai berkelayakan. Tempoh anggaran: [contoh].</p></div></article><article class="g-step" id="s5"><div><h2>Pembetulan &amp; penerbitan</h2><p>Penulis membuat pembetulan berdasarkan ulasan sebelum manuskrip diterbitkan.</p></div></article></div>
+      <section class="g-dl" id="muat-turun"><h2>Muat turun <span style="font-style:italic;color:var(--red)">dokumen</span></h2><div class="g-files"><a class="g-file" href="#" onclick="return false"><span class="ft">DOC</span><span><b>Templat Manuskrip</b><small class="mono">Word · contoh</small></span></a><a class="g-file" href="#" onclick="return false"><span class="ft">PDF</span><span><b>Garis Panduan Penuh</b><small class="mono">PDF · contoh</small></span></a><a class="g-file" href="#" onclick="return false"><span class="ft">DOC</span><span><b>Borang Penghantaran</b><small class="mono">Word · contoh</small></span></a><a class="g-file" href="#" onclick="return false"><span class="ft">PDF</span><span><b>Panduan Rujukan &amp; Transliterasi</b><small class="mono">PDF · contoh</small></span></a></div></section>
+      <div class="g-help"><h2>Ada soalan sebelum menghantar?</h2><a class="x-btn" href="#hubungi">Hubungi pusat →</a></div>
+    </div>
+  </div>
+</div></main>
+
+<!-- ============ FOOTER / KOLOFON ============ -->
+<footer class="f-wrap" id="hubungi">
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>06</b> Hubungi Kami · Kolofon</div>
+    <div class="f-grid">
+      <div class="f-left rv">
+        <h2>Datang <em>berkunjung.</em></h2>
+        <p>Naskhah penuh hanya boleh dirujuk di pusat. Hubungi kami dahulu untuk temu janji.</p>
+        <ul class="f-rows">
+          <li><a href="tel:+60389215822"><small class="mono">Ketua Pusat</small><span>03-8921 5822</span><i>→</i></a></li>
+          <li><a href="tel:+60389214166"><small class="mono">Pegawai Tadbir</small><span>03-8921 4166</span><i>→</i></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Institut+Alam+dan+Tamadun+Melayu+UKM+Bangi" target="_blank" rel="noopener"><small class="mono">Arah ke pusat</small><span>Aras 4, ATMA UKM</span><i>↗</i></a></li>
+          <li><div><small class="mono">Faks</small><span>03-8925 4698</span></div></li>
+        </ul>
+      </div>
+      <div class="f-desk rv">
+        <article class="f-leaf" aria-label="Kolofon: alamat dan hubungan pusat">
+          <div class="f-tm" lang="ar" aria-hidden="true">تمت</div>
+          <p class="f-col"><span style="width:100%"><b>Tamat</b> sudah laman ini disusun di <b>Pusat Penyelidikan</b></span><span style="width:89%"><b>Manuskrip Alam Melayu</b>, Aras 4, Institut Alam dan</span><span style="width:78%">Tamadun Melayu, Universiti Kebangsaan</span><span style="width:67%">Malaysia, 43600 Bangi, Selangor.</span><span style="width:56%">Barang siapa hendak menatap</span><span style="width:45%">naskhah penuh, hubungilah</span><span style="width:34%"><b>03-8921 5822</b> atau</span><span style="width:24%"><b>03-8921 4166</b>.</span></p>
+          <div class="f-flr" aria-hidden="true">❦</div>
+          <span class="f-mg l mono" aria-hidden="true">Catatan penyalin</span>
+          <span class="f-mg r mono" aria-hidden="true">Bangi · 2026</span>
+        </article>
+        <div class="f-seal" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="sealc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="5"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text font-size="14" letter-spacing="2" fill="currentColor" font-family="JetBrains Mono,monospace" font-weight="500"><textPath href="#sealc">PUSAT PENYELIDIKAN MANUSKRIP ✦ ATMA UKM ✦</textPath></text></svg>
+          <img src="logo/Kufi-PPMAM-mark.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div class="f-low">
+      <nav class="f-links" aria-label="Pautan kaki">
+        <div><h3 class="mono">Laman</h3><a href="second.html#top">Utama</a><a href="second.html#tentang">Tentang Kami</a><a href="second.html#bidang">Bidang Kajian</a><a href="second.html#program">Program</a></div>
+        <div><h3 class="mono">Koleksi</h3><a href="katalog.html">Katalog Manuskrip</a><a href="pembaca.html?doc=brosur-atma">Pratonton Brosur</a><a href="panduan-penerbitan.html">Panduan Penerbitan</a></div>
+      </nav>
+      <div class="f-inst"><h3 class="mono">Di bawah naungan</h3><div>
+        <a href="#" aria-label="Universiti Kebangsaan Malaysia"><img src="logo/UKMOfficialLogo_whitetext.png" alt="Universiti Kebangsaan Malaysia" /></a>
+        <a href="#" aria-label="Institut Alam dan Tamadun Melayu"><img src="logo/LOGO-RASMI-ATMA-NEW_white%20(1).png" alt="Institut Alam dan Tamadun Melayu (ATMA)" /></a>
+        <a href="#" aria-label="Kerajaan Negeri Selangor"><img src="logo/Jata_Negeri_Selangor_2025.png" alt="Jata Negeri Selangor" /></a></div></div>
+    </div>
+    <div class="f-wm" aria-hidden="true">Tinta Melayu</div>
+    <div class="f-bar mono"><span>© 2026 PPMAM, ATMA UKM</span><span><a href="#">ATMA</a> · <a href="#">UKM</a> · <a href="#">Perpustakaan Tun Seri Lanang</a></span><a href="#top">Ke atas ↑</a></div>
+  </div>
+</footer>
+<script src="assets/tinta-v2.js"></script>
+<script>
+(function(){var L=[].slice.call(document.querySelectorAll('.g-toc a')),S=L.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function f(){var y=scrollY+160,c=0;S.forEach(function(s,k){if(s&&s.offsetTop<=y)c=k});L.forEach(function(a,k){a.classList.toggle('on',k===c)})}
+addEventListener('scroll',f,{passive:true});f()})();
+</script>
+</body>
+</html>

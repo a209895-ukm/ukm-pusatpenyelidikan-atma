@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pembaca Dokumen — Tinta Melayu</title>
+<meta name="description" content="Pratonton terhad dokumen dan manuskrip PPMAM, ATMA UKM." />
+<link rel="icon" type="image/png" href="logo/Kufi-PPMAM-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tinta-v2.css" />
+<style>
+
+.r-main{padding:120px 0 40px}
+.r-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.r-back{color:var(--mute);display:inline-flex;gap:8px;margin-bottom:18px}.r-back:hover{color:var(--cream)}
+.r-top h1{font:400 clamp(38px,5vw,76px)/1 var(--display);letter-spacing:-.03em;margin:0}
+.r-top h1 em{color:var(--red)}
+.r-badge{padding:8px 14px;border:1px solid var(--edge);border-radius:999px;color:var(--mute)}
+.r-badge b{color:var(--red);font-weight:500}
+.r-grid{display:grid;grid-template-columns:96px minmax(0,1fr) 340px;gap:28px;align-items:start}
+.r-rail{display:flex;flex-direction:column;gap:10px;position:sticky;top:100px;max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:none}
+.r-rail::-webkit-scrollbar{display:none}
+.r-th{position:relative;border-radius:8px;overflow:hidden;border:1.5px solid var(--edge);aspect-ratio:663/1406;background:var(--ink-3);padding:0;transition:.3s}
+.r-th img{width:100%;height:100%;object-fit:cover;display:block}
+.r-th.lk img{filter:blur(5px);transform:scale(1.15)}
+.r-th span{position:absolute;left:6px;bottom:5px;font:500 10px var(--mono);background:rgba(10,10,12,.75);padding:2px 6px;border-radius:99px}
+.r-th.lk::after{content:"🔒";position:absolute;right:5px;top:5px;font-size:11px}
+.r-th.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,90,54,.25)}
+.r-stage{background:radial-gradient(60% 60% at 50% 30%,#1b1b22,var(--ink-2));border:1px solid var(--edge);border-radius:26px;padding:20px 20px 24px;min-height:70vh}
+.r-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;color:var(--mute)}
+.r-bar .grp{display:flex;gap:8px;align-items:center}
+.r-b{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--edge);display:grid;place-items:center;font-size:18px;transition:.3s}
+.r-b:hover:not(:disabled){background:var(--cream);color:var(--ink)}.r-b:disabled{opacity:.3;cursor:default}
+.r-page{position:relative;margin:0 auto;width:min(100%,560px);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#222}
+.r-page img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.r-page.lk img{filter:blur(14px) saturate(.8);transform:scale(1.08);image-rendering:auto}
+.r-lock{display:none;position:absolute;inset:0;background:rgba(10,10,12,.62);place-items:center;padding:24px;text-align:center}
+.r-page.lk .r-lock{display:grid}
+.r-lock div{max-width:300px}
+.r-lock .ic{font-size:30px}
+.r-lock h2{font:400 30px/1.05 var(--display);margin:10px 0 10px}
+.r-lock p{color:#cfcbc2;font-size:15px;margin:0 0 18px}
+.r-zoom{width:min(100%,560px);margin:0 auto}
+.r-side{position:sticky;top:100px;display:flex;flex-direction:column;gap:16px}
+.r-card{background:var(--ink-2);border:1px solid var(--edge);border-radius:22px;padding:24px}
+.r-card h3{font-weight:500;color:var(--mute);margin:0 0 12px}
+.r-card p{margin:0;color:#cfcbc2;font-size:15px}
+.r-meta{display:grid;grid-template-columns:90px 1fr;gap:10px 12px;margin:0;font-size:14px}
+.r-meta dt{color:var(--mute)}.r-meta dd{margin:0;font-weight:600}
+.r-cta{background:var(--red);color:var(--ink);border-color:transparent}
+.r-cta h3{color:rgba(10,10,12,.6)}
+.r-cta p{color:var(--ink)}
+.r-cta .x-btn{margin-top:16px}
+.r-prog{display:flex;gap:5px;margin:14px 0 4px}.r-prog i{flex:1;height:5px;border-radius:3px;background:var(--ink)}.r-prog i.l{background:rgba(10,10,12,.25)}
+.r-note{color:var(--mute-d);margin-top:22px}
+@media (max-width:1100px){
+  .r-grid{grid-template-columns:1fr}
+  .r-rail{position:static;flex-direction:row;max-height:none;overflow-x:auto;order:2}
+  .r-th{flex:none;width:70px}
+  .r-side{position:static}
+}
+
+</style>
+</head>
+<body>
+<a class="x-skip" href="#main">Langkau ke kandungan</a>
+
+<nav class="x-nav" aria-label="Menu utama">
+  <a class="x-logo" href="second.html#top" aria-label="Tinta Melayu — PPMAM"><img src="logo/Kufi-PPMAM-mark.png" alt="" width="34" height="34" />Tinta Melayu</a>
+  <ul class="x-links" id="links">
+    <li><a href="second.html#top">Utama</a></li>
+    <li><a href="second.html#tentang">Tentang Kami ▾</a>
+      <div class="x-drop"><a href="second.html#tentang">Latar Belakang</a><a href="second.html#tentang">Visi &amp; Misi</a><a href="second.html#hubungi">Pasukan Penyelidik</a></div></li>
+    <li><a href="katalog.html" class="on">Katalog Manuskrip</a></li>
+    <li><a href="second.html#bidang">Bidang Kajian</a></li>
+    <li><a href="second.html#program">Program ▾</a>
+      <div class="x-drop"><a href="second.html#semalu">SEMALU IV</a><a href="second.html#program">Pertandingan Mewarna</a><a href="second.html#program">Lawatan &amp; Perkongsian</a><a href="second.html#program">Kajian Lapangan</a></div></li>
+    <li><a href="panduan-penerbitan.html">Panduan Penerbitan</a></li>
+    <li><a href="second.html#hubungi">Hubungi</a></li>
+  </ul>
+  <a class="x-k" href="katalog.html" aria-label="Cari katalog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari <kbd>Ctrl K</kbd></a>
+  <button class="x-burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<main id="main" class="r-main"><div class="x-w">
+  <a class="r-back mono" href="katalog.html">← Kembali ke katalog</a>
+  <div class="r-top">
+    <h1 id="rT">Brosur <em>Siswazah</em> ATMA</h1>
+    <span class="r-badge mono"><b>Pratonton terhad</b> · <span id="rAcc">3 / 6 panel</span></span>
+  </div>
+  <div class="r-grid">
+    <div class="r-rail" id="rRail" aria-label="Senarai halaman"></div>
+    <section class="r-stage" aria-label="Pembaca">
+      <div class="r-bar mono">
+        <div class="grp"><button class="r-b" id="rPrev" aria-label="Halaman sebelumnya">←</button><button class="r-b" id="rNext" aria-label="Halaman seterusnya">→</button></div>
+        <span id="rPos">Panel 1 / 6</span>
+      </div>
+      <div class="r-page" id="rPage"><img id="rImg" alt="" draggable="false" /><div class="r-lock"><div><div class="ic" aria-hidden="true">🔒</div><h2>Kandungan penuh di pusat</h2><p>Pratonton ini dihadkan. Untuk akses bahagian selebihnya, sila hubungi PPMAM atau berkunjung ke pusat.</p><a class="x-btn red" href="#hubungi">Hubungi pusat →</a></div></div></div>
+    </section>
+    <aside class="r-side">
+      <div class="r-card"><h3 class="mono">Abstrak</h3><p id="rAbs"></p></div>
+      <div class="r-card"><h3 class="mono">Maklumat</h3><dl class="r-meta" id="rMeta"></dl></div>
+      <div class="r-card r-cta"><h3 class="mono">Mahu baca selebihnya?</h3><p>Salinan penuh boleh dirujuk di Pusat Penyelidikan Manuskrip Alam Melayu, ATMA UKM.</p><div class="r-prog" id="rProg"></div><a class="x-btn" href="#hubungi">Hubungi pusat →</a></div>
+    </aside>
+  </div>
+  <p class="r-note x-note mono">Pratonton contoh — dokumen: Brosur ATMA. Halaman terkunci hanya dimuat sebagai imej kabur kecil; fail penuh tidak dihantar ke pelayar.</p>
+</div></main>
+
+<!-- ============ FOOTER / KOLOFON ============ -->
+<footer class="f-wrap" id="hubungi">
+  <div class="x-w">
+    <div class="x-lab mono rv"><b>06</b> Hubungi Kami · Kolofon</div>
+    <div class="f-grid">
+      <div class="f-left rv">
+        <h2>Datang <em>berkunjung.</em></h2>
+        <p>Naskhah penuh hanya boleh dirujuk di pusat. Hubungi kami dahulu untuk temu janji.</p>
+        <ul class="f-rows">
+          <li><a href="tel:+60389215822"><small class="mono">Ketua Pusat</small><span>03-8921 5822</span><i>→</i></a></li>
+          <li><a href="tel:+60389214166"><small class="mono">Pegawai Tadbir</small><span>03-8921 4166</span><i>→</i></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Institut+Alam+dan+Tamadun+Melayu+UKM+Bangi" target="_blank" rel="noopener"><small class="mono">Arah ke pusat</small><span>Aras 4, ATMA UKM</span><i>↗</i></a></li>
+          <li><div><small class="mono">Faks</small><span>03-8925 4698</span></div></li>
+        </ul>
+      </div>
+      <div class="f-desk rv">
+        <article class="f-leaf" aria-label="Kolofon: alamat dan hubungan pusat">
+          <div class="f-tm" lang="ar" aria-hidden="true">تمت</div>
+          <p class="f-col"><span style="width:100%"><b>Tamat</b> sudah laman ini disusun di <b>Pusat Penyelidikan</b></span><span style="width:89%"><b>Manuskrip Alam Melayu</b>, Aras 4, Institut Alam dan</span><span style="width:78%">Tamadun Melayu, Universiti Kebangsaan</span><span style="width:67%">Malaysia, 43600 Bangi, Selangor.</span><span style="width:56%">Barang siapa hendak menatap</span><span style="width:45%">naskhah penuh, hubungilah</span><span style="width:34%"><b>03-8921 5822</b> atau</span><span style="width:24%"><b>03-8921 4166</b>.</span></p>
+          <div class="f-flr" aria-hidden="true">❦</div>
+          <span class="f-mg l mono" aria-hidden="true">Catatan penyalin</span>
+          <span class="f-mg r mono" aria-hidden="true">Bangi · 2026</span>
+        </article>
+        <div class="f-seal" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="sealc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="5"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text font-size="14" letter-spacing="2" fill="currentColor" font-family="JetBrains Mono,monospace" font-weight="500"><textPath href="#sealc">PUSAT PENYELIDIKAN MANUSKRIP ✦ ATMA UKM ✦</textPath></text></svg>
+          <img src="logo/Kufi-PPMAM-mark.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div class="f-low">
+      <nav class="f-links" aria-label="Pautan kaki">
+        <div><h3 class="mono">Laman</h3><a href="second.html#top">Utama</a><a href="second.html#tentang">Tentang Kami</a><a href="second.html#bidang">Bidang Kajian</a><a href="second.html#program">Program</a></div>
+        <div><h3 class="mono">Koleksi</h3><a href="katalog.html">Katalog Manuskrip</a><a href="pembaca.html?doc=brosur-atma">Pratonton Brosur</a><a href="panduan-penerbitan.html">Panduan Penerbitan</a></div>
+      </nav>
+      <div class="f-inst"><h3 class="mono">Di bawah naungan</h3><div>
+        <a href="#" aria-label="Universiti Kebangsaan Malaysia"><img src="logo/UKMOfficialLogo_whitetext.png" alt="Universiti Kebangsaan Malaysia" /></a>
+        <a href="#" aria-label="Institut Alam dan Tamadun Melayu"><img src="logo/LOGO-RASMI-ATMA-NEW_white%20(1).png" alt="Institut Alam dan Tamadun Melayu (ATMA)" /></a>
+        <a href="#" aria-label="Kerajaan Negeri Selangor"><img src="logo/Jata_Negeri_Selangor_2025.png" alt="Jata Negeri Selangor" /></a></div></div>
+    </div>
+    <div class="f-wm" aria-hidden="true">Tinta Melayu</div>
+    <div class="f-bar mono"><span>© 2026 PPMAM, ATMA UKM</span><span><a href="#">ATMA</a> · <a href="#">UKM</a> · <a href="#">Perpustakaan Tun Seri Lanang</a></span><a href="#top">Ke atas ↑</a></div>
+  </div>
+</footer>
+<script src="assets/tinta-v2.js"></script>
+<script>
+(function(){
+  var B='assets/img/brosur-atma/';
+  var DOCS={
+    'brosur-atma':{t:'Brosur <em>Siswazah</em> ATMA',
+      abs:'Brosur tiga lipatan Institut Alam dan Tamadun Melayu (ATMA), UKM — ditubuhkan 1972 — memperkenalkan visi, misi dan matlamat institut, bidang tujahan penyelidikan, kemudahan, serta Pusat Penyelidikan Manuskrip Alam Melayu (PPMAM) dan Koleksi Ilmu Kearifan Bahasa Melayu (KIKBM).',
+      meta:[['Penerbit','ATMA UKM'],['Format','Brosur tiga lipatan (6 panel)'],['Bahasa','Bahasa Melayu'],['Akses','Pratonton 3 daripada 6 panel']],
+      pages:[{s:B+'p1.jpg',t:B+'p1-t.jpg'},{s:B+'p2.jpg',t:B+'p2-t.jpg'},{s:B+'p3.jpg',t:B+'p3-t.jpg'},{s:B+'p4-lock.jpg',lk:1},{s:B+'p5-lock.jpg',lk:1},{s:B+'p6-lock.jpg',lk:1}]}
+  };
+  var id=new URLSearchParams(location.search).get('doc')||'brosur-atma';
+  var D=DOCS[id]||DOCS['brosur-atma'],i=0,$=function(s){return document.querySelector(s)};
+  $('#rT').innerHTML=D.t;$('#rAbs').textContent=D.abs;
+  $('#rMeta').innerHTML=D.meta.map(function(m){return '<dt class="mono">'+m[0]+'</dt><dd>'+m[1]+'</dd>'}).join('');
+  var open=D.pages.filter(function(p){return !p.lk}).length;
+  $('#rAcc').textContent=open+' / '+D.pages.length+' panel';
+  $('#rProg').innerHTML=D.pages.map(function(p){return '<i class="'+(p.lk?'l':'')+'"></i>'}).join('');
+  var rail=$('#rRail');
+  rail.innerHTML=D.pages.map(function(p,k){return '<button class="r-th'+(p.lk?' lk':'')+'" data-k="'+k+'" aria-label="Panel '+(k+1)+(p.lk?' (terkunci)':'')+'"><img src="'+(p.t||p.s)+'" alt="" draggable="false"><span>'+(k+1)+'</span></button>'}).join('');
+  function go(n){
+    i=Math.max(0,Math.min(D.pages.length-1,n));var p=D.pages[i];
+    $('#rImg').src=p.s;$('#rImg').alt='Panel '+(i+1)+(p.lk?' (terkunci)':'');
+    $('#rPage').classList.toggle('lk',!!p.lk);
+    $('#rPos').textContent='Panel '+(i+1)+' / '+D.pages.length;
+    $('#rPrev').disabled=i===0;$('#rNext').disabled=i===D.pages.length-1;
+    rail.querySelectorAll('.r-th').forEach(function(b,k){b.classList.toggle('on',k===i)});
+  }
+  rail.addEventListener('click',function(e){var b=e.target.closest('.r-th');if(b)go(+b.dataset.k)});
+  $('#rPrev').onclick=function(){go(i-1)};$('#rNext').onclick=function(){go(i+1)};
+  addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+  $('#rPage').addEventListener('contextmenu',function(e){e.preventDefault()});
+  go(0);
+})();
+</script>
+</body>
+</html>
