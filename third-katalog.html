@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Katalog Manuskrip — Tinta Melayu</title>
+<meta name="description" content="Pusat Penyelidikan Manuskrip Alam Melayu (PPMAM), Institut Alam dan Tamadun Melayu, UKM." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tinta-v3.css" />
+<style>
+.k-top{padding:96px 0 56px;text-align:center}
+.k-top .h1{font-size:clamp(56px,8vw,112px)}
+.k-top .lead{margin:20px auto 0}
+.k-s{display:flex;max-width:720px;margin:44px auto 0;border:1.5px solid var(--k)}
+.k-s input{flex:1;min-width:0;height:62px;padding:0 22px;border:0;outline:0;font:400 18px var(--sans);background:transparent}
+.k-s span{display:grid;place-items:center;padding:0 22px;border-left:1.5px solid var(--k)}
+.k-s svg{width:20px;height:20px;fill:none;stroke:var(--k);stroke-width:2}
+.k-top .chips{justify-content:center;margin-top:24px}
+.k-top .chip{height:34px;padding:0 12px;font-size:13px}
+.k-cnt{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);padding:0 0 14px;border-bottom:1.5px solid var(--k)}
+.k-list{list-style:none;margin:0 0 120px;padding:0}
+.k-r{border-bottom:1px solid var(--line)}.k-r.hide{display:none}
+.k-h{display:grid;grid-template-columns:64px 1fr auto 44px;gap:20px;align-items:center;width:100%;padding:28px 0;text-align:left}
+.k-n{font-size:14px;color:var(--g3)}
+.k-t b{display:block;font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif)}
+.k-t small{display:block;margin-top:6px;font-size:14px;color:var(--g3)}
+.k-b{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--k);padding:6px 10px}
+.k-r:not([data-c="terbitan"]) .k-b{border-color:var(--g2);color:var(--g3)}
+.k-p{position:relative;width:44px;height:44px;border:1.5px solid var(--k)}
+.k-p::before,.k-p::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.5px;background:var(--k);transform:translate(-50%,-50%)}
+.k-p::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
+.k-r.open .k-p{background:var(--k)}.k-r.open .k-p::before{background:var(--w)}.k-r.open .k-p::after{transform:translate(-50%,-50%);background:var(--w)}
+.k-h:hover .k-t b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.k-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.k-r.open .k-body{grid-template-rows:1fr}
+.k-body>div{overflow:hidden;min-height:0}
+.k-in{display:grid;grid-template-columns:140px 1fr 300px;gap:36px;padding:4px 0 40px 84px}
+.k-th img{filter:grayscale(1);border:1px solid var(--g2)}
+.k-in h4{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);margin-bottom:10px}
+.k-in p{color:#333}
+.k-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.k-in dl{display:grid;grid-template-columns:90px 1fr;gap:10px 14px;margin:0;font-size:14px;border-left:1px solid var(--line);padding-left:24px;align-content:start}
+.k-in dt{color:var(--g3)}.k-in dd{margin:0;font-weight:500}
+.k-none{display:none;padding:60px 0;text-align:center;color:var(--g3)}
+@media (max-width:640px){.k-top{padding:56px 0 36px}.k-s input{height:54px;font-size:16px}.k-h{padding:22px 0;gap:12px}}
+@media (max-width:900px){.k-in{grid-template-columns:1fr;padding-left:0}.k-in dl{border-left:0;padding-left:0}.k-th{max-width:140px}.k-h{grid-template-columns:40px 1fr 44px}.k-b{display:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Langkau ke kandungan</a>
+<div class="u-bar"><div class="w"><span class="u-l">Institut Alam dan Tamadun Melayu (ATMA) · Universiti Kebangsaan Malaysia</span><span class="u-s" style="display:none">ATMA · UKM</span><span class="u-r"><a href="third-panduan.html">Panduan Penerbitan</a><a href="third.html#hubungi">Hubungi</a></span></div></div>
+<header class="hd"><div class="w hd-in">
+  <a class="logo" href="third.html" aria-label="Tinta Melayu — laman utama"><img src="logo/Kufi-PPMAM-mark.png" alt="" /><span>Tinta Melayu</span></a>
+  <nav class="mn" id="mn" aria-label="Menu utama">
+    <a href="third.html">Utama</a>
+    <a href="third.html#tentang">Tentang Kami</a>
+    <a href="third-katalog.html" aria-current="page">Katalog Manuskrip</a>
+    <a href="third.html#bidang">Bidang Kajian</a>
+    <a href="third.html#program">Program</a>
+    <a href="third-panduan.html">Panduan Penerbitan</a>
+    <a href="third.html#hubungi">Hubungi</a>
+  </nav>
+  <a class="hd-s" href="third-katalog.html" aria-label="Cari katalog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Cari katalog</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mn"><i></i><i></i></button>
+</div></header>
+<main id="main"><div class="w">
+<section class="k-top"><div class="lbl">Katalog Manuskrip</div><h1 class="h1" style="margin-top:20px">Cari naskhah.</h1><p class="lead">Abstrak untuk setiap rekod. Kandungan penuh di pusat.</p>
+<div class="k-s" role="search"><input id="cq" type="search" placeholder="Cari tajuk, kategori atau tempat" aria-label="Cari katalog" autofocus /><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span></div>
+<div class="chips scr" id="cf"><button class="chip on" data-f="all">Semua</button><button class="chip" data-f="turath">Kitab Turath</button><button class="chip" data-f="terbitan">Terbitan PPMAM</button><button class="chip" data-f="agama">Agama &amp; Tasawuf</button><button class="chip" data-f="sastera">Hikayat &amp; Sastera</button><button class="chip" data-f="undang">Undang-undang</button><button class="chip" data-f="warkah">Warkah</button><button class="chip" data-f="perubatan">Perubatan</button><button class="chip" data-f="astronomi">Astronomi</button><button class="chip" data-f="sains">Sains &amp; Teknologi</button></div></section>
+<p class="k-cnt" id="kc"></p>
+<ul class="k-list"><li class="k-r" data-c="terbitan"><button class="k-h" aria-expanded="false"><span class="k-n">01</span><span class="k-t"><b>Brosur Siswazah ATMA</b><small>Terbitan PPMAM · ATMA, UKM</small></span><span class="k-b">Pratonton</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><img src="assets/img/brosur-atma/p1-t.jpg" alt="" /></div><div><h4>Abstrak</h4><p>Brosur ringkas Institut Alam dan Tamadun Melayu (ATMA): penubuhan, visi, misi dan matlamat, bidang tujahan penyelidikan, kemudahan, serta Pusat Penyelidikan Manuskrip Alam Melayu (PPMAM).</p><div class="k-act"><a class="btn s" href="third-pembaca.html?doc=brosur-atma">Baca pratonton →</a><a class="btn" href="third.html#hubungi">Dapatkan salinan penuh</a></div></div><dl><dt>Penerbit</dt><dd>ATMA, UKM</dd><dt>Format</dt><dd>Brosur tiga lipatan (6 panel)</dd><dt>Bahasa</dt><dd>Bahasa Melayu</dd><dt>Akses</dt><dd>Pratonton 3 daripada 6 panel</dd></dl></div></div></div></li><li class="k-r" data-c="turath"><button class="k-h" aria-expanded="false"><span class="k-n">02</span><span class="k-t"><b>Kitab fiqh ibadat (contoh)</b><small>Kitab Turath · Bangi</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0002 (contoh)</dd><dt>Simpanan</dt><dd>Bangi</dd><dt>Kategori</dt><dd>Kitab Turath</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="turath"><button class="k-h" aria-expanded="false"><span class="k-n">03</span><span class="k-t"><b>Kitab tasawuf dan akhlak (contoh)</b><small>Kitab Turath · Pattani</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0003 (contoh)</dd><dt>Simpanan</dt><dd>Pattani</dd><dt>Kategori</dt><dd>Kitab Turath</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="turath"><button class="k-h" aria-expanded="false"><span class="k-n">04</span><span class="k-t"><b>Kitab akidah sifat dua puluh (contoh)</b><small>Kitab Turath · Aceh</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0004 (contoh)</dd><dt>Simpanan</dt><dd>Aceh</dd><dt>Kategori</dt><dd>Kitab Turath</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="sastera"><button class="k-h" aria-expanded="false"><span class="k-n">05</span><span class="k-t"><b>Hikayat contoh: kisah pahlawan</b><small>Hikayat &amp; Sastera · Leiden</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0005 (contoh)</dd><dt>Simpanan</dt><dd>Leiden</dd><dt>Kategori</dt><dd>Hikayat &amp; Sastera</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="perubatan"><button class="k-h" aria-expanded="false"><span class="k-n">06</span><span class="k-t"><b>Kitab tib: petua &amp; ubat tradisional</b><small>Perubatan · London</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0006 (contoh)</dd><dt>Simpanan</dt><dd>London</dd><dt>Kategori</dt><dd>Perubatan</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="astronomi"><button class="k-h" aria-expanded="false"><span class="k-n">07</span><span class="k-t"><b>Risalah falak &amp; takwim pelayaran</b><small>Astronomi · Paris</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0007 (contoh)</dd><dt>Simpanan</dt><dd>Paris</dd><dt>Kategori</dt><dd>Astronomi</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="warkah"><button class="k-h" aria-expanded="false"><span class="k-n">08</span><span class="k-t"><b>Warkah diraja kepada pembesar asing</b><small>Warkah · Berlin</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0008 (contoh)</dd><dt>Simpanan</dt><dd>Berlin</dd><dt>Kategori</dt><dd>Warkah</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="agama"><button class="k-h" aria-expanded="false"><span class="k-n">09</span><span class="k-t"><b>Kitab tasawuf Nusantara</b><small>Agama &amp; Tasawuf · Frankfurt</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0009 (contoh)</dd><dt>Simpanan</dt><dd>Frankfurt</dd><dt>Kategori</dt><dd>Agama &amp; Tasawuf</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="undang"><button class="k-h" aria-expanded="false"><span class="k-n">10</span><span class="k-t"><b>Kanun &amp; adat perlembagaan negeri</b><small>Undang-undang · Kuala Lumpur</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0010 (contoh)</dd><dt>Simpanan</dt><dd>Kuala Lumpur</dd><dt>Kategori</dt><dd>Undang-undang</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li><li class="k-r" data-c="sains"><button class="k-h" aria-expanded="false"><span class="k-n">11</span><span class="k-t"><b>Pertukangan &amp; pembinaan kapal</b><small>Sains &amp; Teknologi · Bangi</small></span><span class="k-b">Abstrak sahaja</span><span class="k-p" aria-hidden="true"></span></button>
+<div class="k-body"><div><div class="k-in"><div class="k-th"><div class="ph r34 " role="img" aria-label="Imej placeholder"><span>Imej</span></div></div><div><h4>Abstrak</h4><p>Abstrak contoh. Ringkasan kandungan, bahasa, jumlah halaman dan keadaan naskhah akan dipaparkan di sini apabila rekod sebenar disediakan oleh pusat.</p><div class="k-act"><a class="btn s" href="third.html#hubungi">Mohon akses ke pusat →</a></div></div><dl><dt>Rujukan</dt><dd>MS-0011 (contoh)</dd><dt>Simpanan</dt><dd>Bangi</dd><dt>Kategori</dt><dd>Sains &amp; Teknologi</dd><dt>Akses</dt><dd>Abstrak sahaja</dd></dl></div></div></div></li></ul><p class="k-none" id="kn">Tiada rekod sepadan.</p>
+<p class="note" style="margin:-90px 0 100px">Rekod 02–11 ialah contoh. Rekod sebenar akan disediakan oleh pusat.</p>
+</div></main>
+<footer class="ft">
+  <div class="w">
+    <div class="ft-top">
+      <a class="logo inv" href="third.html"><img src="logo/Kufi-PPMAM-mark.png" alt="" /><span>Tinta Melayu</span></a>
+      <p>Pusat Penyelidikan Manuskrip Alam Melayu (PPMAM)<br>Aras 4, Institut Alam dan Tamadun Melayu, Universiti Kebangsaan Malaysia, 43600 Bangi, Selangor</p>
+    </div>
+    <div class="ft-cols">
+      <div><h3>Pusat</h3><a href="third.html#tentang">Tentang Kami</a><a href="third.html#bidang">Bidang Kajian</a><a href="third.html#program">Program &amp; Aktiviti</a><a href="third.html#hubungi">Hubungi</a></div>
+      <div><h3>Koleksi</h3><a href="third-katalog.html">Katalog Manuskrip</a><a href="third-katalog.html?c=turath">Koleksi Kitab Turath</a><a href="third-pembaca.html?doc=brosur-atma">Pratonton dokumen</a><a href="third-panduan.html">Panduan Penerbitan</a></div>
+      <div><h3>Hubungi</h3><a href="tel:+60389215822">03-8921 5822</a><a href="tel:+60389214166">03-8921 4166</a><span>Faks 03-8925 4698</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Institut+Alam+dan+Tamadun+Melayu+UKM+Bangi" target="_blank" rel="noopener">Arah ke pusat ↗</a></div>
+    </div>
+    <div class="ft-logos" aria-label="Di bawah naungan">
+      <img src="logo/UKMOfficialLogo_whitetext.png" alt="Universiti Kebangsaan Malaysia" />
+      <img src="logo/LOGO-RASMI-ATMA-NEW_white%20(1).png" alt="Institut Alam dan Tamadun Melayu (ATMA)" />
+      <img class="mono" src="logo/Jata_Negeri_Selangor_2025.png" alt="Jata Negeri Selangor" />
+    </div>
+    <div class="ft-bar"><span>© 2026 PPMAM, ATMA UKM</span><span><a href="#">ATMA</a><a href="#">UKM</a><a href="#">Perpustakaan Tun Seri Lanang</a></span><a href="#top">Ke atas ↑</a></div>
+  </div>
+</footer>
+<script src="assets/tinta-v3.js"></script>
+<script>
+(function(){var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var recs=$$('.k-r'),q=$('#cq'),cur='all';
+recs.forEach(function(r){r.querySelector('.k-h').onclick=function(){var o=r.classList.toggle('open');this.setAttribute('aria-expanded',o)}});
+function run(){var t=q.value.trim().toLowerCase(),n=0;recs.forEach(function(r){var m=(cur==='all'||r.dataset.c===cur)&&(!t||r.textContent.toLowerCase().indexOf(t)>-1);r.classList.toggle('hide',!m);if(m)n++});
+ $('#kc').textContent=n+' daripada '+recs.length+' rekod';$('#kn').style.display=n?'none':'block'}
+$('#cf').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;cur=b.dataset.f;$$('#cf .chip').forEach(function(x){x.classList.toggle('on',x===b)});run()};
+q.addEventListener('input',run);
+var u=new URLSearchParams(location.search);if(u.get('q'))q.value=u.get('q');
+if(u.get('c')){var b=$('#cf .chip[data-f="'+u.get('c')+'"]');if(b){cur=u.get('c');$$('#cf .chip').forEach(function(x){x.classList.toggle('on',x===b)})}}
+run()})();
+</script></body>
+</html>
