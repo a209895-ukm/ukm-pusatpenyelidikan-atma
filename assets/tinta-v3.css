@@ -21,9 +21,9 @@ p{margin:0}
 .hd{position:sticky;top:0;z-index:50;background:var(--w);border-bottom:1px solid var(--k)}
 .hd-in{display:flex;align-items:center;gap:28px;height:76px}
 .logo{display:flex;align-items:center;gap:12px;flex:none}
-.logo img{width:34px;height:34px;object-fit:contain;filter:brightness(0)}
+.logo img{width:34px;height:34px;object-fit:contain}
 .logo span{font:400 27px/1 var(--serif);letter-spacing:-.01em}
-.logo.inv img{filter:brightness(0) invert(1)}
+
 .mn{display:flex;gap:4px;margin-left:auto}
 .mn a{padding:8px 11px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent}
 .mn a:hover,.mn a[aria-current]{border-bottom-color:var(--k)}
@@ -83,8 +83,8 @@ figcaption{font-size:13px;color:var(--g3);margin-top:12px;line-height:1.45}
 .ft-cols a:hover{text-decoration:underline;text-underline-offset:4px}
 .ft-cols span{color:#ffffffa6}
 .ft-logos{display:flex;align-items:center;gap:48px;flex-wrap:wrap;padding:40px 0;border-top:1px solid #ffffff33}
-.ft-logos img{height:64px;width:auto;filter:grayscale(1);opacity:.85}
-.ft-logos img.mono{filter:grayscale(1) brightness(1.6) contrast(.9)}
+.ft-logos img{height:64px;width:auto}
+
 .ft-bar{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 30px;border-top:1px solid #ffffff33;font-size:13px;color:#ffffff8c}
 .ft-bar span{display:flex;gap:20px}.ft-bar a:hover{color:var(--w)}
 
