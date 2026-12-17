@@ -101,3 +101,8 @@ figcaption{font-size:13px;color:var(--g3);margin-top:12px;line-height:1.45}
   .chips.scr{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start!important;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px}.chips.scr::-webkit-scrollbar{display:none}.chips.scr .chip{flex:none}
   .sec{padding:80px 0}.ft-cols{grid-template-columns:1fr}.lead{font-size:18px}
 }
+
+/* partner logos (Katalog Manuskrip) */
+.par{display:flex;align-items:center;gap:28px}
+.par img{height:96px;width:auto}
+@media (max-width:640px){.par img{height:72px}}
